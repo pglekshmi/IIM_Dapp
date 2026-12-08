@@ -32,7 +32,7 @@ contract Cert {
    mapping(uint256 => Certificate)public Certificates;
 
 
-   event Issued(string course,uint256 cid, string grade);
+   event Issued(string indexed course,uint256 indexed cid, string indexed grade);
 
 
    function issue(

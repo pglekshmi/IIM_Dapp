@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_39-0b09ad6e5fc50cfc79bc2161fcca96ce942df4fa",
+  "solcVersion": "0.8.39",
+  "solcLongVersion": "0.8.39+commit.ce47f2c8",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.24.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Cert.sol": "project/contracts/Cert.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Cert.sol": {
+        "content": "//SPDX-License-Identifier:MIT\n\n\npragma solidity 0.8.39;\n\n\ncontract Cert {\n\n\n   address admin;\n  \n   struct Certificate {\n       uint256 cid;\n       string cname;\n       string course;\n       string grade;\n       string date;\n   }\n\n\n   constructor(){\n       admin = msg.sender;\n   }\n\n\n   modifier onlyAdmin(){\n       require(msg.sender == admin,\"Unauthorized access\");\n       _;\n   }\n\n\n   mapping(uint256 => Certificate)public Certificates;\n\n\n   event Issued(string indexed course,uint256 indexed cid, string indexed grade);\n\n\n   function issue(\n       uint256 _cid,\n       string memory _cname,\n       string memory _course,\n       string memory _grade,\n       string memory _date\n   ) public onlyAdmin() {\n\n\n       Certificates[_cid] = Certificate(_cid, _cname, _course, _grade, _date);\n\n\n       emit Issued(_course,_cid,_grade);\n\n\n   }\n\n    function issue1(\n       uint256 _cid,\n       string memory _cname,\n       string memory _course,\n       string memory _grade,\n       string memory _date\n   ) public onlyAdmin() {\n\n\n       Certificates[_cid] = Certificate(_cid, _cname, _course, _grade, _date);\n\n\n       emit Issued(_course,_cid,_grade);\n\n\n   }\n\n\n   \n}\n"
+      }
+    }
+  }
+}
